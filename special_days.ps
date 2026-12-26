@@ -26,15 +26,30 @@
 [[08 (Deepavali Festival Day) (PB)] [24 (Il Full Moon Poya Day) (f)]]
 [[23 (Unduvap Full Moon Poya Day) (f)] [25 (Christmas Day) (MPB)]]] def
 
-2 array
+/holidays_2027 [[[15 (Tamil Thai Pongal Day) (MPB)] [22 (Duruthu Full Moon Poya Day) (f)]]
+[[4 (Independence Day) (MPB)] [20 (Navam Full Moon Poya Day) (f)]]
+[[6 (Maha Shivarathri Day) (PB)] [10 (Id-Ul-Fitre (Ramazan Festival Day)) (PB)] [22 (Medin Full Moon Poya Day) (f)] [26 (Good Friday) (PB)]]
+[[13 (Day Prior to Sinhala & Tamil New Year Day) (MPB)] [14 (Sinhala & Tamil New Year Day) (MPB)] [20 (Bak Full Moon Poya Day) (f)]]
+[[1 (May Day (International Workers’ Day)) (MPB)] [17 (Id-Ul-Allah (Hadji Festival Day)) (PB)] [19 (Vesak Full Moon Poya Day) (f)] [20 (Day Following Vesak Full Moon Poya Day) (MPB)]]
+[[18 (Poson Full Moon Poya Day) (f)]]
+[[18 (Esala Full Moon Poya Day) (f)]]
+[[15 (Milad-Un-Nabi (Holy Prophet’s Birthday)) (MPB)] [16 (Nikini Full Moon Poya Day) (f)]]
+[[15 (Binara Full Moon Poya Day) (f)]]
+[[15 (Vap Full Moon Poya Day) (f)] [28 (Deepawali Festival Day) (PB)]]
+[[13 (Il Full Moon Poya Day) (f)]]
+[[13 (Unduvap Full Moon Poya Day) (f)] [25 (Christmas Day) (MPB)]]] def
+
+/year_count 3 def
+year_count array
 dup 0 holidays_2025 put
 dup 1 holidays_2026 put
+dup 2 holidays_2027 put
 /_h_list exch def
 
 % year
 /get_specialdays {
 	/index exch 2025 sub def
-	index 0 ge index 2 lt and
+	index 0 ge index year_count lt and
 	{
 		_h_list index get
 	}
