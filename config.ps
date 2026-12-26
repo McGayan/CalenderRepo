@@ -1,12 +1,12 @@
 %!ps
 %Calender Year
-/calYear 2026 def
+/calYear 2027 def
 
 %Calender rendering mode.
 %	1. fullpage
 %	2. plannermode
-%/calMode calModeEnum /plannermode get def
-/calMode calModeEnum /fullpage get def
+/calMode calModeEnum /plannermode get def
+%/calMode calModeEnum /fullpage get def
 
 %page size
 /pageH 297 mm def
@@ -29,14 +29,23 @@
 /LegendFontHeight 3 mm def
 /yearFontHeight 18 mm def
 
+%----Define Colors----
 %Color of the page header
-/gHeaderColor [240 255 div 205 255 div 55 255 div] def
+/gHeaderColor [226 255 div 146 255 div 252 255 div] def
 %Define the holiday marker colors
 /publicHolidayColor [ 1 .8 0.894118] def
 /mercantileColor [1 0.901961 0.945098] def
+/mercantileStrokeColor [255 255 div 0 255 div 148 255 div] def
 %Derive the holiday colors from header color and replace
 %the defined holiday colors with derived colors.
 /deriveSpecialColors true def	%derive special colors from header color
+
+/poyaFillColor [1 1 0] def
+/poyaStrokeColor [255 255 div 0 255 div 148 255 div] def
+
+/sundayColor [255 255 div 0 255 div 148 255 div] def
+
+%----------------------
 
 /gHolidayRectWidth 5 mm def
 /gPoyacircleRadius 3 mm def

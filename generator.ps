@@ -97,6 +97,7 @@ true deriveSpecialColors eq {
     } forall
 } def
 
+%rgbColorArray
 /SetArrayColor {
 	{ } forall setrgbcolor
 } def
@@ -284,9 +285,11 @@ true deriveSpecialColors eq {
 	/cx exch def
 	gsave
 		newpath
-		1 1 0 setrgbcolor
+		%1 1 0 setrgbcolor
+		poyaFillColor SetArrayColor
 		cx cy r 0 360 arc fill
-		1 0 0 setrgbcolor
+		%1 0 0 setrgbcolor
+		poyaStrokeColor SetArrayColor
 		0.2 setlinewidth
 		cx cy r 0 360 arc stroke
 	grestore
@@ -318,7 +321,7 @@ true deriveSpecialColors eq {
 	gsave
 		mercantileColor SetArrayColor
 		cx cy w h rectfill
-		1 0 0 setrgbcolor
+		mercantileStrokeColor SetArrayColor
 		0.3 setlinewidth
 		cx cy w h rectstroke
 	grestore
@@ -417,7 +420,7 @@ true deriveSpecialColors eq {
 	} if
 	w {
 		dup
-		w w length 1 sub get eq {1 0 0 setrgbcolor} if dup	%set sunday lable color to red
+		w w length 1 sub get eq {sundayColor SetArrayColor} if dup	%set sunday lable color to red
 		x yPos DrawText_baseline_right_aligned
 		stringwidth pop dup
 		posXArr exch arrayIndex exch 0.15 mul x exch sub  put	%dates column is shifted slightly to the left of the left edge of the week lable
@@ -437,7 +440,7 @@ true deriveSpecialColors eq {
 			/yPos yPos incY sub dateFontHeight sub def
 		} {
 			weekI 6 eq { %sunday
-				1 .1 0 setrgbcolor
+				sundayColor SetArrayColor
 			} {
 				0 0 0 setrgbcolor
 			} ifelse
